@@ -1,0 +1,36 @@
+# Render blueprint for the API. The frontend deploys to Vercel (root directory: frontend).
+services:
+  - type: web
+    name: EMS-api
+    runtime: node
+    # A paid plan stays awake; the free plan sleeps when idle, which pauses the hourly background jobs.
+    plan: starter
+    # Keep exactly one instance: settings are cached in memory and background jobs run in-process.
+    numInstances: 1
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: COMPANY_TIMEZONE
+        value: Asia/Kolkata
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
